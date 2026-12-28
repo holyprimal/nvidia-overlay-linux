@@ -1,0 +1,26 @@
+pkgbase = nvidia-overlay-linux-git
+	pkgdesc = Unofficial NVIDIA App-style overlay for niri/Wayland, backed by gpu-screen-recorder
+	pkgver = r3.8fe19a9
+	pkgrel = 1
+	url = https://github.com/holyprimal/nvidia-overlay-linux
+	install = nvidia-overlay-linux-git.install
+	arch = any
+	license = GPL-3.0-or-later
+	depends = python
+	depends = python-gobject
+	depends = python-cairo
+	depends = gtk4
+	depends = gtk4-layer-shell
+	depends = ffmpeg
+	depends = flatpak
+	optdepends = niri: Wayland compositor integration (hotkeys, screenshots, layer-shell)
+	optdepends = wireplumber: audio volume sliders (wpctl)
+	optdepends = nvidia-utils: GPU telemetry (nvidia-smi)
+	optdepends = grim: fallback screenshot tool
+	optdepends = xdg-utils: open captures folder and files
+	provides = nvidia-overlay-linux
+	conflicts = nvidia-overlay-linux
+	source = nvidia-overlay-linux-git::git+https://github.com/holyprimal/nvidia-overlay-linux.git#branch=main
+	sha256sums = SKIP
+
+pkgname = nvidia-overlay-linux-git

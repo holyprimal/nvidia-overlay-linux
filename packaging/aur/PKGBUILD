@@ -1,7 +1,7 @@
 # Maintainer: holyprimal <374847583+holyprimal@users.noreply.github.com>
 
 pkgname=nvidia-overlay-linux-git
-pkgver=r2.d7beceb
+pkgver=r3.8fe19a9
 pkgrel=1
 pkgdesc="Unofficial NVIDIA App-style overlay for niri/Wayland, backed by gpu-screen-recorder"
 arch=('any')
