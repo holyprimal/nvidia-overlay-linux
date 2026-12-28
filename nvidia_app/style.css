@@ -1,0 +1,644 @@
+/* NVIDIA Overlay for Linux — 1:1 theme based on the NVIDIA App overlay reference */
+
+* {
+    font-family: "Adwaita Sans", "Cantarell", "Noto Sans", sans-serif;
+}
+
+window.nv-layer {
+    background-color: transparent;
+}
+
+/* ====================================================================== overlay panel */
+.ov-panel {
+    background-color: #181818;
+}
+
+.ov-header {
+    background-color: #393939;
+    min-height: 58px;
+    padding: 0 11px 0 9px;
+}
+
+.ov-brand {
+    font-size: 21px;
+    font-weight: 800;
+    color: #f0f0f0;
+    letter-spacing: 0.2px;
+}
+
+.ov-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #f0f0f0;
+}
+
+.ov-icon-btn {
+    background: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    border-radius: 0;
+    padding: 0;
+    min-height: 34px;
+    min-width: 34px;
+    color: #c9c9c9;
+}
+
+.ov-icon-btn:hover {
+    background-color: rgba(255, 255, 255, 0.09);
+    color: #ffffff;
+}
+
+.ov-step-btn {
+    background: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    border-radius: 0;
+    padding: 0;
+    min-height: 34px;
+    min-width: 34px;
+    color: #cfcfcf;
+}
+
+.ov-step-btn:hover {
+    background-color: rgba(255, 255, 255, 0.09);
+    color: #ffffff;
+}
+
+.ov-row {
+    background: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    outline: none;
+}
+
+.ov-row:hover {
+    background-color: #626262;
+}
+
+.ov-row-title {
+    font-size: 16.5px;
+    font-weight: 600;
+    color: #f0f0f0;
+}
+
+.ov-row-sub {
+    font-size: 13.8px;
+    color: #bdbdbd;
+}
+
+.ov-row-timer {
+    font-size: 13px;
+    font-weight: 600;
+    color: #b9b9b9;
+}
+
+.ov-duration {
+    background-color: rgba(16, 16, 16, 0.74);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 1px 4px;
+    border-radius: 0;
+}
+
+.ov-mic-state {
+    font-size: 15px;
+    font-weight: 500;
+    color: #ededed;
+}
+
+.ov-sep {
+    background-color: #838383;
+    min-height: 1px;
+    margin: 0 16px;
+}
+
+.ov-sec-label {
+    font-size: 13.2px;
+    font-weight: 500;
+    color: #a2a2a2;
+}
+
+.ov-label {
+    font-size: 15.5px;
+    font-weight: 500;
+    color: #e9e9e9;
+}
+
+.ov-desc {
+    font-size: 13.6px;
+    color: #bdbdbd;
+}
+
+.ov-hint {
+    font-size: 13px;
+    color: #9e9e9e;
+}
+
+.ov-info {
+    font-size: 14px;
+    color: #e9e9e9;
+}
+
+.ov-value {
+    font-size: 15px;
+    font-weight: 500;
+    color: #e6e6e6;
+}
+
+.ov-metric-value {
+    font-size: 15px;
+    font-weight: 600;
+    color: #ebebeb;
+}
+
+.ov-step-value {
+    font-size: 15px;
+    font-weight: 500;
+    color: #ebebeb;
+}
+
+.ov-pill {
+    background-color: #393939;
+    border-radius: 0;
+    min-width: 118px;
+    min-height: 38px;
+}
+
+.ov-pill-label {
+    font-size: 13px;
+    color: #e2e2e2;
+}
+
+.ov-slider-val {
+    font-size: 13.5px;
+    color: #d6d6d6;
+    border-bottom: 1px solid #6f6f6f;
+    padding-bottom: 2px;
+    margin-bottom: 2px;
+}
+
+.ov-dropdown {
+    background-color: #494949;
+    background-image: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    outline: none;
+    padding: 0;
+    min-height: 46px;
+}
+
+.ov-dropdown:hover {
+    background-color: #535353;
+}
+
+.ov-dropdown-item {
+    background-color: #2c2c2c;
+    background-image: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    outline: none;
+    padding: 0;
+    min-height: 46px;
+}
+
+.ov-dropdown-item:hover {
+    background-color: #383838;
+}
+
+.ov-dropdown-label {
+    font-size: 14.5px;
+    color: #e8e8e8;
+}
+
+.ov-dropdown-label.selected {
+    color: #73a700;
+}
+
+.ov-preview {
+    background-color: #393939;
+    border-radius: 0;
+}
+
+.ov-preview-tile {
+    background-color: #2e2e2e;
+    border-radius: 0;
+}
+
+.ov-note-bar {
+    background-color: #393939;
+    border-radius: 0;
+}
+
+.ov-note-text {
+    font-size: 13.5px;
+    color: #d0d0d0;
+}
+
+.ov-thumb-btn {
+    background: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    border-radius: 0;
+    padding: 0;
+    min-height: 0;
+    min-width: 0;
+}
+
+.ov-thumb-btn:hover {
+    background: transparent;
+}
+
+.ov-list-row {
+    background-color: #1f1f1f;
+    border: 1px solid #2e2e2e;
+    border-radius: 0;
+    padding: 7px 9px;
+}
+
+.ov-list-row:hover {
+    background-color: #262626;
+}
+
+.ov-gallery-empty {
+    font-size: 13px;
+    color: #9a9a9a;
+}
+
+.ov-info-banner {
+    background-color: #2a2a2a;
+    min-height: 34px;
+}
+
+.ov-info-banner-text {
+    font-size: 13.5px;
+    color: #ededed;
+}
+
+.ov-filter-item {
+    font-size: 16px;
+    color: #868686;
+}
+
+/* gallery cards inside the overlay gallery page */
+.gallery-card {
+    background-color: #202020;
+    border: 1px solid #2e2e2e;
+    border-radius: 0;
+    padding: 7px;
+}
+
+.gallery-card:hover {
+    border-color: rgba(115, 167, 0, 0.85);
+    background-color: #242424;
+}
+
+.gallery-name {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #e8e8e8;
+}
+
+.gallery-meta {
+    font-size: 11px;
+    color: #8f8f8f;
+}
+
+.row-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e8e8e8;
+}
+
+.row-meta {
+    font-size: 11.5px;
+    color: #9a9a9a;
+}
+
+.card-delete {
+    background-image: none;
+    background-color: rgba(12, 12, 12, 0.78);
+    border: none;
+    box-shadow: none;
+    outline: none;
+    border-radius: 0;
+    padding: 4px;
+    min-height: 16px;
+    min-width: 16px;
+    color: #d0d0d0;
+}
+
+.card-delete:hover,
+.card-delete.armed {
+    background-color: #c5393e;
+    color: #ffffff;
+}
+
+.empty-icon {
+    color: #555555;
+}
+
+.empty-title {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #c6c6c6;
+}
+
+.empty-desc {
+    font-size: 12.5px;
+    color: #828282;
+}
+
+/* ====================================================================== buttons used in pages */
+.btn {
+    background-image: none;
+    border: 1px solid transparent;
+    box-shadow: none;
+    outline: none;
+    border-radius: 0;
+    padding: 8px 16px;
+    min-height: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #f0f0f0;
+    background-color: #303030;
+}
+
+.btn:hover {
+    background-color: #3b3b3b;
+}
+
+.btn-green {
+    background-color: #73a700;
+    color: #0d1008;
+}
+
+.btn-green:hover {
+    background-color: #82ba00;
+}
+
+.btn-ghost {
+    background-color: transparent;
+    border-color: #4a4a4a;
+    color: #e8e8e8;
+}
+
+.btn-ghost:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+    border-color: #5c5c5c;
+}
+
+.btn-sm {
+    padding: 5px 11px;
+    font-size: 12.5px;
+    min-height: 18px;
+}
+
+.btn:disabled {
+    opacity: 0.4;
+}
+
+.btn-icon {
+    background: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    border-radius: 0;
+    padding: 6px;
+    min-height: 18px;
+    min-width: 18px;
+    color: #cfcfcf;
+}
+
+.btn-icon:hover {
+    background-color: rgba(255, 255, 255, 0.09);
+    color: #ffffff;
+}
+
+.link-btn {
+    background: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    padding: 4px 6px;
+    min-height: 0;
+    color: #8ab800;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.link-btn:hover {
+    color: #a5d92a;
+}
+
+.hotkey {
+    background-color: #161616;
+    border: 1px solid #3b3b3b;
+    border-radius: 0;
+    padding: 2px 6px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #c9c9c9;
+}
+
+.segmented {
+    background-color: #151515;
+    border: 1px solid #3a3a3a;
+    border-radius: 0;
+    padding: 2px;
+}
+
+.seg-btn {
+    background: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    border-radius: 0;
+    padding: 4px 11px;
+    min-height: 18px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #a8a8a8;
+}
+
+.seg-btn:hover {
+    color: #ffffff;
+}
+
+.seg-btn.active {
+    background-color: #73a700;
+    color: #0b0e05;
+}
+
+/* scrollbars */
+scrolledwindow {
+    background: transparent;
+    border: none;
+}
+
+scrollbar {
+    background: transparent;
+    border: none;
+}
+
+scrollbar slider {
+    background-image: none;
+    background-color: #4c4c4c;
+    border-radius: 0;
+    min-width: 7px;
+    min-height: 40px;
+    margin: 0;
+}
+
+scrollbar slider:hover {
+    background-color: #666666;
+}
+
+/* ====================================================================== HUD (status indicators) */
+.hud-tile {
+    background-color: rgba(17, 17, 17, 0.92);
+    border-radius: 0;
+}
+
+/* ====================================================================== statistics overlay */
+.stats-box {
+    border-radius: 0;
+}
+
+.stats-label {
+    font-size: 16px;
+    color: #d4d4d4;
+}
+
+.stats-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.stats-sep {
+    background-color: #b5b5b5;
+    min-width: 1px;
+}
+
+/* ====================================================================== toast notifications */
+.toast-card,
+.toast-card-error {
+    background-color: #000000;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    padding: 0;
+    border-radius: 0;
+}
+
+.toast-bar {
+    background-color: #73a700;
+}
+
+.toast-bar-red {
+    background-color: #d6454a;
+}
+
+.toast-tile {
+    background-color: #07080d;
+}
+
+.toast-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: #e4e4e4;
+}
+
+.toast-text-sub {
+    font-size: 12px;
+    color: #b4b4b4;
+}
+
+.chip-dot {
+    font-size: 10px;
+    color: #8fd400;
+}
+
+.ov-nav-label {
+    font-size: 15.5px;
+    font-weight: 500;
+    color: #e8e8e8;
+}
+
+.gf-profile {
+    border: 1px solid #3a3a3a;
+    border-radius: 0;
+    background-color: transparent;
+}
+
+.ov-snap-hint {
+    font-size: 15.5px;
+    color: #8a8a8a;
+}
+
+.snap-btn {
+    background-image: none;
+    background-color: #3c5906;
+    color: #101a04;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    outline: none;
+    padding: 9px 14px;
+    min-width: 37px;
+    min-height: 18px;
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.snap-btn:hover {
+    background-color: #48690a;
+}
+
+/* Overlay icon buttons must always be a fixed 34x34 box so every icon column aligns */
+.btn-icon.ov-icon-btn,
+.btn-icon.ov-step-btn {
+    padding: 0;
+    min-width: 34px;
+    min-height: 34px;
+    border-radius: 0;
+}
+
+.hud-tile {
+    border-radius: 0;
+}
+
+/* Every rounded corner is sharp: override any remaining theme default */
+* {
+    border-radius: 0;
+}
+
+/* editable shortcut pills */
+.ov-pill-btn {
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    outline: none;
+    padding: 0;
+    border-radius: 0;
+}
+.ov-pill-btn:hover {
+    background-color: #454545;
+}
+.ov-pill-btn.capturing {
+    background-color: #3c5906;
+}

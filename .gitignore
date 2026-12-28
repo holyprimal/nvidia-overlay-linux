@@ -1,0 +1,4 @@
+__pycache__/
+*.py[cod]
+.niri_install_helper.py
+*.tmp
