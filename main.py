@@ -22,6 +22,7 @@ import ctypes
 import ctypes.util
 import json
 import os
+import shutil
 import signal
 import socket
 import subprocess
@@ -57,7 +58,7 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
-from nvidia_app import config, utils  # noqa: E402
+from nvidia_app import config, shortcuts, utils  # noqa: E402
 
 PAGES = ("home", "main", "record", "replay", "screenshot", "gallery", "performance", "statistics", "stats",
          "settings", "shortcuts", "hud", "notifications", "audio", "video_capture", "files")
@@ -209,6 +210,7 @@ Overlay
   status [--json]           Print daemon state
   quit                      Quit the background daemon
   daemon                    Run the daemon in the foreground
+  setup                     Add/reload niri keybindings and enable the service
 
 Pages for overlay/open:
   home, settings, shortcuts, hud, notifications, audio, video_capture,
@@ -342,10 +344,68 @@ def build_request(args: list[str]) -> tuple[dict | None, float]:
     raise CliError(f"unknown command '{cmd}' — try `nvidia-app help`")
 
 
+def _setup_niri_keybinds() -> bool:
+    path = shortcuts.keybinds_path()
+    if not path.parent.exists():
+        print(f"niri keybinds folder not found: {path.parent} — skipping hotkeys")
+        return False
+    settings = config.load_config()
+    bindings = shortcuts.resolve(settings.get("keybinds") or {})
+    try:
+        shortcuts.apply_bindings(bindings)
+    except Exception as exc:
+        print(f"couldn't update niri keybindings ({path}): {exc}")
+        return False
+    print(f"niri keybindings written to {path}")
+    return True
+
+
+def _setup_service() -> bool:
+    unit = None
+    for name in ("nvidia-overlay-linux.service", "nvidia-app.service"):
+        if (
+            (Path("/usr/lib/systemd/user") / name).exists()
+            or (Path("/etc/systemd/user") / name).exists()
+            or (Path.home() / ".config/systemd/user" / name).exists()
+        ):
+            unit = name
+            break
+    if unit is None:
+        print("systemd user service not found — run the daemon manually: "
+              "nvidia-overlay-linux daemon")
+        return False
+    if not shutil.which("systemctl"):
+        print(f"systemctl not found — enable {unit} manually")
+        return False
+    try:
+        subprocess.run(["systemctl", "--user", "daemon-reload"],
+                       capture_output=True, text=True, timeout=15)
+        res = subprocess.run(["systemctl", "--user", "enable", "--now", unit],
+                             capture_output=True, text=True, timeout=30)
+        if res.returncode == 0:
+            print(f"systemd user service enabled: {unit}")
+            return True
+        print((res.stderr or res.stdout).strip() or f"couldn't enable {unit}")
+    except Exception as exc:
+        print(f"couldn't enable {unit}: {exc}")
+    return False
+
+
+def run_setup() -> int:
+    config.ensure_dirs()
+    _setup_niri_keybinds()
+    _setup_service()
+    bind = shortcuts.resolve(config.load_config().get("keybinds") or {}).get("overlay") or "Alt+Z"
+    print(f"Setup complete — press {bind} to open the overlay.")
+    return 0
+
+
 def run_cli(argv: list[str]) -> int:
     if not argv or argv[0] in ("help", "-h", "--help"):
         print(HELP)
         return 0
+    if argv[0] == "setup":
+        return run_setup()
     if argv[0] == "logs":
         print(f"daemon log: {config.LOG_PATH}")
         print(f"gsr log:    {config.GSR_LOG_PATH}")

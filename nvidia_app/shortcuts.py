@@ -99,7 +99,16 @@ def keybinds_path() -> Path:
 
 
 def launcher_path() -> Path:
-    return Path.home() / ".local" / "bin" / "nvidia-app"
+    env = os.environ.get("NVIDIA_OVERLAY_LAUNCHER")
+    if env:
+        return Path(env)
+    local = Path.home() / ".local" / "bin" / "nvidia-app"
+    if local.exists():
+        return local
+    packaged = Path("/usr/bin/nvidia-overlay-linux")
+    if packaged.exists():
+        return packaged
+    return local
 
 
 def block_lines(bindings: dict, launcher: str | None = None) -> list[str]:

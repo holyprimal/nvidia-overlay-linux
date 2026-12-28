@@ -102,6 +102,16 @@ Useful commands: `systemctl --user status nvidia-app.service`,
 `systemctl --user restart nvidia-app.service`,
 `journalctl --user -u nvidia-app.service -f`.
 
+### Arch Linux (AUR package)
+
+Packaging for the AUR lives in `packaging/aur/` (`nvidia-overlay-linux-git`).
+When installed from the package, run once as your user:
+```sh
+nvidia-overlay-linux setup   # writes niri keybindings + enables the user service
+```
+(and make sure the `com.dec05eba.gpu_screen_recorder` Flatpak is installed).
+Uninstall the user-local install first if you previously used `install.sh`.
+
 ## Files (source tree)
 
 ```

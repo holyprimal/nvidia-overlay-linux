@@ -1,0 +1,109 @@
+# Maintainer: holyprimal <374847583+holyprimal@users.noreply.github.com>
+
+pkgname=nvidia-overlay-linux-git
+pkgver=r2.d7beceb
+pkgrel=1
+pkgdesc="Unofficial NVIDIA App-style overlay for niri/Wayland, backed by gpu-screen-recorder"
+arch=('any')
+url="https://github.com/holyprimal/nvidia-overlay-linux"
+license=('GPL-3.0-or-later')
+depends=('python' 'python-gobject' 'python-cairo' 'gtk4' 'gtk4-layer-shell' 'ffmpeg' 'flatpak')
+optdepends=(
+    'niri: Wayland compositor integration (hotkeys, screenshots, layer-shell)'
+    'wireplumber: audio volume sliders (wpctl)'
+    'nvidia-utils: GPU telemetry (nvidia-smi)'
+    'grim: fallback screenshot tool'
+    'xdg-utils: open captures folder and files'
+)
+provides=('nvidia-overlay-linux')
+conflicts=('nvidia-overlay-linux')
+source=("$pkgname::git+${url}.git#branch=main")
+sha256sums=('SKIP')
+install="$pkgname.install"
+
+pkgver() {
+    cd "$pkgname"
+    printf 'r%s.%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+package() {
+    cd "$pkgname"
+    local appdir="$pkgdir/usr/lib/nvidia-overlay-linux"
+
+    install -d "$appdir" \
+        "$pkgdir/usr/bin" \
+        "$pkgdir/usr/lib/systemd/user" \
+        "$pkgdir/usr/share/applications" \
+        "$pkgdir/usr/share/icons/hicolor/scalable/apps" \
+        "$pkgdir/usr/share/licenses/$pkgname"
+
+    cp -r main.py nvidia_app assets README.md "$appdir/"
+    find "$appdir" -name '__pycache__' -type d -prune -exec rm -rf {} +
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+
+    cat > "$pkgdir/usr/bin/nvidia-overlay-linux" <<'LAUNCH'
+#!/bin/sh
+# NVIDIA App Overlay for Linux launcher.
+# Preload gtk4-layer-shell before libwayland-client (required by gtk4-layer-shell).
+case ":${LD_PRELOAD:-}:" in
+    *:/usr/lib/libgtk4-layer-shell.so:*) ;;
+    *) export LD_PRELOAD="${LD_PRELOAD:+$LD_PRELOAD:}/usr/lib/libgtk4-layer-shell.so" ;;
+esac
+export NVIDIA_OVERLAY_LAUNCHER="${NVIDIA_OVERLAY_LAUNCHER:-/usr/bin/nvidia-overlay-linux}"
+if [ "${1:-}" = "daemon" ]; then
+    : "${XDG_RUNTIME_DIR:=/run/user/$(id -u)}"; export XDG_RUNTIME_DIR
+    if [ -z "${WAYLAND_DISPLAY:-}" ]; then
+        i=0
+        while [ "$i" -lt 60 ]; do
+            for s in "$XDG_RUNTIME_DIR"/wayland-*; do
+                case "$s" in *.lock) continue ;; esac
+                if [ -S "$s" ]; then
+                    WAYLAND_DISPLAY="$(basename "$s")"
+                    export WAYLAND_DISPLAY
+                    break 2
+                fi
+            done
+            i=$((i + 1))
+            sleep 0.5
+        done
+    fi
+    export GDK_BACKEND="${GDK_BACKEND:-wayland}"
+fi
+exec python3 /usr/lib/nvidia-overlay-linux/main.py "$@"
+LAUNCH
+    chmod 755 "$pkgdir/usr/bin/nvidia-overlay-linux"
+
+    cat > "$pkgdir/usr/lib/systemd/user/nvidia-overlay-linux.service" <<'UNIT'
+[Unit]
+Description=NVIDIA Overlay daemon (Alt+Z) — gpu-screen-recorder
+After=niri.service graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/nvidia-overlay-linux daemon
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target
+UNIT
+
+    install -Dm644 assets/nvidia-app.svg \
+        "$pkgdir/usr/share/icons/hicolor/scalable/apps/nvidia-overlay-linux.svg"
+
+    cat > "$pkgdir/usr/share/applications/nvidia-overlay-linux.desktop" <<'DESKTOP'
+[Desktop Entry]
+Type=Application
+Name=NVIDIA App Overlay for Linux
+GenericName=Screen Recorder Overlay
+Comment=Record, instant replay and screenshots with an NVIDIA-style left-side overlay (Alt+Z)
+Exec=/usr/bin/nvidia-overlay-linux overlay
+Icon=nvidia-overlay-linux
+Terminal=false
+Categories=AudioVideo;Recorder;Utility;
+Keywords=nvidia;shadowplay;replay;record;screenshot;gpu-screen-recorder;capture;overlay;
+StartupNotify=false
+DESKTOP
+    chmod 644 "$pkgdir/usr/share/applications/nvidia-overlay-linux.desktop"
+}
